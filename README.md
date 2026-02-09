@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Singlish to Sinhala AI Converter
+
+A modern, responsive web application that converts Singlish (Romanized Sinhala) into natural Sinhala script using Google Gemini AI. Built with Next.js (App Router), TypeScript, and Tailwind CSS.
+
+## Features
+
+- **AI-Powered Conversion**: Uses Google Gemini Pro for accurate context-aware transliteration.
+- **Tone Selection**: Choose between "Formal" and "Casual" Sinhala output.
+- **Smart Handling**: Preserves English technical terms (e.g., "API", "React") automatically.
+- **History**: Saves recent conversions locally in your browser.
+- **Responsive UI**: optimized for desktop and mobile devices with dark mode support.
+- **Privacy Focused**: No data storage on servers; history is local-only.
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **AI**: Google Gemini API via `@google/generative-ai`
+- **Icons**: Lucide React
 
 ## Getting Started
 
-First, run the development server:
+### 1. Prerequisites
+
+- Node.js 18.17 or later
+- A Google Gemini API Key (Get one here: [Google AI Studio](https://aistudio.google.com/app/apikey))
+
+### 2. Installation
+
+1.  Navigate to the project directory:
+    ```bash
+    cd sinhlese-coversion
+    ```
+
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+
+### 3. Environment Setup
+
+1.  Create a `.env.local` file in the root directory:
+    ```bash
+    touch .env.local
+    # or manually create the file
+    ```
+
+2.  Add your Gemini API Key to `.env.local`:
+    ```env
+    GEMINI_API_KEY=your_actual_api_key_here
+    ```
+
+### 4. Running the App
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx`: Main application page.
+- `src/app/api/convert/route.ts`: Secure API route handling Gemini AI calls.
+- `src/components/`: UI components (ConverterUi, ToneToggle, HistoryList).
+- `src/app/globals.css`: Global styles and Tailwind configuration.
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
